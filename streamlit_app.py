@@ -1,4 +1,4 @@
-import pymupdf  # pymupdf
+import pymupdf  # fitz
 import pydantic
 import rapidfuzz
 import streamlit as st
@@ -10,3 +10,4 @@ if "GEMINI_API_KEY" in st.secrets:
     st.success("Environment ready and API key detected.")
 else:
     st.error("API key missing from .streamlit/secrets.toml")
+
