@@ -2,12 +2,25 @@ import pymupdf  # fitz
 import pydantic
 import rapidfuzz
 import streamlit as st
+from extractor import Contract
 
-st.set_page_config(page_title="NDA Clause Extractor", layout="wide")
-st.title("NDA Clause & Field Extractor")
+available_files = Contract.list_available("sample_contracts")
+if not available_files:
+    st.warning("No PDF contracts found in the 'sample_contracts' folder.")
+    st.stop()
 
-if "GEMINI_API_KEY" in st.secrets:
-    st.success("Environment ready and API key detected.")
-else:
-    st.error("API key missing from .streamlit/secrets.toml")
+selected_file = st.selectbox(
+    "Select a contract to process:",
+    options=available_files,
+    format_func=lambda path: path.name
+)
+
+# If a file is selected, load the contract and display its details
+if selected_file:
+    contract = Contract(selected_file)
+
+    st.subheader(f"Loaded: {contract.name} ({len(contract.pages)} pages)")
+
+    # Preview the first page
+    st.text_area("Page 1 Preview", contract.pages[0].content, height=300)
 
